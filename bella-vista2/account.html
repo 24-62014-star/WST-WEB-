@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Account management | Bella Vista</title>
+  <link rel="stylesheet" href="css/style.css?v=14">
+</head>
+<body class="auth-page">
+  <nav class="auth-nav">
+    <a class="logo" href="index.html" aria-label="Bella Vista home"><img src="LOGO.png" alt=""></a>
+    <a class="cta" href="index.html#myBookings">My bookings</a>
+  </nav>
+  <main class="auth-layout">
+    <section class="auth-welcome">
+      <p class="auth-eyebrow">ACCOUNT MANAGEMENT</p>
+      <h1>Keep your account secure.</h1>
+    </section>
+    <section class="card auth-card">
+      <h2>Change password</h2>
+      <form id="accountPasswordForm">
+        <label>Current password<input name="current_password" type="password" autocomplete="current-password" required></label>
+        <label>New password<input name="password" type="password" minlength="10" maxlength="72" pattern="(?=.*[a-z])(?=.*[A-Z]).{10,72}" title="Use at least one uppercase letter and one lowercase letter." autocomplete="new-password" required><small>Use 10 to 72 characters, including at least one uppercase and one lowercase letter.</small></label>
+        <label>Confirm new password<input name="confirm_password" type="password" minlength="10" maxlength="72" pattern="(?=.*[a-z])(?=.*[A-Z]).{10,72}" title="Use at least one uppercase letter and one lowercase letter." autocomplete="new-password" required></label>
+        <button class="btn" type="submit">Change password</button>
+        <p class="err" id="accountStatus" role="status"></p>
+      </form>
+    </section>
+  </main>
+  <script>
+    let csrf='';
+    fetch('api.php?action=account').then(r=>r.json()).then(async result=>{
+      if (!result.user) { location.replace('login.html'); return; }
+      csrf=result.csrf;
+    }).catch(()=>location.replace('login.html'));
+    document.querySelector('#accountPasswordForm').addEventListener('submit', async event=>{
+      event.preventDefault();
+      const form=event.currentTarget;
+      const response=await fetch('api.php?action=change_password',{
+        method:'POST',headers:{'Content-Type':'application/json','X-CSRF-Token':csrf},
+        body:JSON.stringify(Object.fromEntries(new FormData(form)))
+      });
+      const result=await response.json();
+      document.querySelector('#accountStatus').textContent=response.ok?'Your password has been changed.':(result.error||'Unable to change password.');
+      if(response.ok) form.reset();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terms and conditions | Bella Vista</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="auth-nav">
+    <a class="logo" href="index.html" aria-label="Bella Vista home"><img src="LOGO.png" alt=""></a>
+    <a class="cta" href="index.html">Back to website</a>
+  </nav>
+  <main>
+    <section class="card" style="margin-top:40px">
+      <h1>Terms and conditions</h1>
+      <ol id="termsList">
+        <li>A downpayment is required to confirm any reservation. The balance is paid at check-in.</li>
+        <li id="termsCancellation">Cancel at least 3 days before check-in to request a refund of the downpayment.</li>
+        <li>Guests are billed for damage or loss to hotel property, furniture or fixtures.</li>
+        <li>No smoking in guest rooms. Violations carry a ₱2,000 fine.</li>
+        <li>Keep noise low after 10:00 PM around the accommodation areas.</li>
+      </ol>
+    </section>
+  </main>
+  <script>
+    fetch('api.php?action=site_content').then(r=>r.json()).then(content=>{
+      if (content.cancellation_policy) document.querySelector('#termsCancellation').textContent = content.cancellation_policy;
+    }).catch(()=>{});
+  </script>
+</body>
+</html>

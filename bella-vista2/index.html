@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bella Vista Hotel &amp; Events Place</title>
+  <meta name="description" content="Eco-chic boutique hotel and events place at the foothills of the mountains.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Lato:wght@400;600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=27">
+</head>
+
+<body>
+  <nav>
+    <a class="logo" href="#top" aria-label="Bella Vista home">
+      <img src="LOGO.png" alt="">
+    </a>
+    <a class="nav-shortcut" href="#about">About Us</a>
+    <a class="nav-shortcut nav-account" href="login.html" id="accountLink">Sign in</a>
+    <button class="nav-burger" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="mainNavLinks">&#9776;</button>
+    <div class="nav-links" id="mainNavLinks">
+    <a href="#top">Home</a>
+    <a href="#rooms">Rooms</a>
+    <button class="nav-action" id="availabilityOpen" type="button" aria-haspopup="dialog">Availability</button>
+    <a href="#gallery">Gallery</a>
+    <a href="#policies">Policies</a>
+    <a href="#guestDashboard" id="guestDashboardLink" hidden>Dashboard</a>
+    <a href="#myBookings" id="myBookingsLink" hidden>My bookings</a>
+    <a href="#accountSettings" id="accountSettingsLink" aria-haspopup="dialog" hidden>Account management</a>
+    <a href="#" id="guestLogout" hidden>Sign out</a>
+    <a class="cta" href="#book">Book a stay</a>
+    </div>
+  </nav>
+
+  <div class="help-widget">
+    <button type="button" class="help-toggle" id="helpToggle" aria-label="Open help desk messages" aria-expanded="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M4 5.75A2.75 2.75 0 0 1 6.75 3h10.5A2.75 2.75 0 0 1 20 5.75v7.5A2.75 2.75 0 0 1 17.25 16H11l-4.5 4v-4.08A2.75 2.75 0 0 1 4 13.25z"/>
+        <path d="M8 9.5h8M8 13h5"/>
+      </svg>
+    </button>
+    <section class="help-panel" id="helpPanel" aria-label="Help desk" hidden>
+      <div class="help-header">
+        <div><b>Bella Vista help desk</b><small>Ask about bookings or stays</small></div>
+        <button type="button" id="helpClose" aria-label="Close help desk">&times;</button>
+      </div>
+      <div class="help-messages" id="helpMessages"></div>
+      <p class="help-status" id="helpStatus" role="status" aria-live="polite" hidden></p>
+      <form class="help-form" id="helpForm">
+        <input name="name" placeholder="Your name" autocomplete="name" maxlength="120" required>
+        <input name="message" placeholder="Type a message..." autocomplete="off" maxlength="2000" required>
+        <button type="submit">Send</button>
+      </form>
+    </section>
+  </div>
+
+  <header class="hero" id="top">
+    <div class="in">
+      <p class="hero-eyebrow">BOUTIQUE STAYS &amp; EVENTS · BATANGAS</p>
+      <h1 id="heroTitle">Find your quiet escape at Bella Vista.</h1>
+      <p id="heroText">
+        Unwind in a peaceful mountain retreat with warm Filipino hospitality,
+        cozy rooms, and space to celebrate life's special moments.
+      </p>
+      <a class="btn" href="#book">Book a stay</a>
+      <a class="btn alt" href="#rooms">See rooms and rates</a>
+    </div>
+
+  </header>
+
+  <div class="facts">
+    <div><b>2:00 PM</b><span>Check-in</span></div>
+    <div><b>12:00 NN</b><span>Check-out</span></div>
+    <div><b>Monday to Sunday</b><span>Open every day</span></div>
+    <div><b>Since 2021</b><span>Family-owned</span></div>
+  </div>
+
+  <main>
+    <section id="guestDashboard" class="guest-dashboard" hidden>
+      <div class="guest-dashboard-heading">
+        <p class="guest-dashboard-eyebrow">GUEST DASHBOARD</p>
+        <h2>Welcome, <span id="dashboardGuestName"></span></h2>
+        <p class="lead">Signed in as <span id="dashboardGuestEmail"></span>. Manage your reservations and account here.</p>
+      </div>
+      <div class="guest-dashboard-actions">
+        <a class="card guest-dashboard-card" id="dashboardBookingsLink" href="#myBookings">
+          <strong>My bookings</strong>
+          <span>Review reservation, payment, and cancellation status.</span>
+        </a>
+        <a class="card guest-dashboard-card" href="#book">
+          <strong>Book a stay</strong>
+          <span>Check dates and reserve a room or the event hall.</span>
+        </a>
+        <a class="card guest-dashboard-card" href="#accountSettings" aria-haspopup="dialog">
+          <strong>Account management</strong>
+          <span>Update your account password.</span>
+        </a>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="split">
+        <div>
+          <h2 id="aboutTitle">A quiet retreat with warm Filipino hospitality</h2>
+          <p class="lead" id="aboutText">
+            Bella Vista sits at the scenic foothills of the mountains. It is a
+            tranquil, elegant and exclusive place for families, tourists and
+            corporate clients who want to slow down.
+          </p>
+        </div>
+
+        <div>
+          <h3>Our history</h3>
+          <p>
+            Bella Vista began in 2021 as an exclusive family-owned resthouse.
+            Growing demand for intimate celebrations and restful getaways led
+            us to expand it into a boutique hotel and events venue.
+          </p>
+          <p>
+            Today we are known for warm hospitality, picturesque views and
+            attentive service for both stays and special events.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <div class="band" id="rooms" style="padding:72px 5vw">
+      <div>
+        <h2>Rooms and venue</h2>
+        <p class="lead">
+          Simple, clear rates. Extra guest fees are added automatically when you book.
+        </p>
+
+        <div class="grid">
+          <article class="card room">
+            <div class="ph room-photo"><img src="images/bella-vista-room.png" alt="Bright guest room with a large bed and seating area"></div>
+            <div class="body">
+              <h3>Standard Rooms</h3>
+              <div class="chips">
+                <span>Room A, B, C</span>
+                <span>2 to 3 guests</span>
+              </div>
+              <p>
+                Comfortable rooms for couples, friends or small families.
+                A 3rd guest adds ₱1,000.
+              </p>
+              <button class="room-details-toggle" type="button" aria-expanded="false" aria-controls="roomDetailsStd" data-room-details-toggle="std">What's included?</button>
+              <div class="room-details" id="roomDetailsStd" data-room-details="std" hidden></div>
+              <div class="foot">
+                <div class="price">₱3,500 <small>/ night</small></div>
+                <a class="btn sm" href="#book" data-room="std">Book</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card room">
+            <div class="ph room-photo"><img src="images/bella-vista-family-room.png" alt="Family room with several beds and a dining area"></div>
+            <div class="body">
+              <h3>Family Rooms</h3>
+              <div class="chips">
+                <span>FR1, FR2, FR3</span>
+                <span>4 to 5 guests</span>
+              </div>
+              <p>Space for the whole family. The rate covers up to 5 guests.</p>
+              <button class="room-details-toggle" type="button" aria-expanded="false" aria-controls="roomDetailsFam" data-room-details-toggle="fam">What's included?</button>
+              <div class="room-details" id="roomDetailsFam" data-room-details="fam" hidden></div>
+              <div class="foot">
+                <div class="price">₱6,000 <small>/ night</small></div>
+                <a class="btn sm" href="#book" data-room="fam">Book</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card room">
+            <div class="ph room-photo"><img src="images/bella-vista-event-hall.png" alt="Elegant event hall set for a formal reception"></div>
+            <div class="body">
+              <h3>Event Hall</h3>
+              <div class="chips">
+                <span>Up to 30 guests</span>
+                <span>Max 40</span>
+              </div>
+              <p>For celebrations and corporate gatherings. ₱500 per guest beyond 30.</p>
+              <button class="room-details-toggle" type="button" aria-expanded="false" aria-controls="roomDetailsHall" data-room-details-toggle="hall">What's included?</button>
+              <div class="room-details" id="roomDetailsHall" data-room-details="hall" hidden></div>
+              <div class="foot">
+                <div class="price">₱15,000 <small>/ night</small></div>
+                <a class="btn sm" href="#book" data-room="hall">Book</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal availability-modal" id="availabilityModal" role="dialog" aria-modal="true" aria-labelledby="availabilityTitle" aria-hidden="true">
+      <div>
+        <div class="availability-modal-header">
+          <h2 id="availabilityTitle">Room availability calendar</h2>
+          <button class="btn alt" id="availabilityClose" type="button">Close</button>
+        </div>
+        <p class="lead">See which individual rooms are available, booked, or unavailable due to maintenance, renovation, or a date block.</p>
+      <div class="availability-controls">
+        <button class="btn alt" id="availabilityPrev" type="button" aria-label="Previous month">&larr;</button>
+        <label for="availabilityMonth">Month
+          <input id="availabilityMonth" type="month" required>
+        </label>
+        <button class="btn alt" id="availabilityNext" type="button" aria-label="Next month">&rarr;</button>
+        <button class="btn" id="availabilityRefresh" type="button">Refresh calendar</button>
+      </div>
+      <p id="availabilityStatus" role="status" aria-live="polite"></p>
+      <p class="availability-legend" aria-label="Availability legend">
+        <span class="available">Available</span>
+        <span class="booked">Booked</span>
+        <span class="unavailable">Unavailable</span>
+        <span class="past">Past date</span>
+      </p>
+      <div class="availability-calendar-wrap">
+        <div id="availabilityCalendar" class="availability-calendar" aria-label="Monthly room availability"></div>
+      </div>
+      </div>
+    </div>
+
+    <section id="gallery">
+      <h2>Gallery</h2>
+      <p class="lead">Explore our rooms and event spaces. Select a photo to view it up close.</p>
+
+      <div class="gallery-grid">
+        <button class="gallery-image" type="button" aria-label="View event hall image">
+          <img src="images/bella-vista-event-hall.png" alt="Elegant event hall set for a formal reception">
+          <span>Event hall</span>
+        </button>
+
+        <button class="gallery-image" type="button" aria-label="View standard room image">
+          <img src="images/bella-vista-room.png" alt="Bright guest room with a large bed and seating area">
+          <span>Standard room</span>
+        </button>
+
+        <button class="gallery-image" type="button" aria-label="View family room image">
+          <img src="images/bella-vista-family-room.png" alt="Family room with several beds and a dining area">
+          <span>Family room</span>
+        </button>
+      </div>
+    </section>
+
+    <div class="band" id="policies" style="padding:72px 5vw">
+      <div>
+        <h2>Good to know</h2>
+        <div class="pol">
+          <div>
+            <b>Downpayment</b>
+            <span>A downpayment secures your booking. The balance is paid at check-in.</span>
+          </div>
+          <div>
+            <b>Cancellation</b>
+            <span id="cancellationPolicyText">Cancel at least 3 days before check-in to request a refund of the downpayment. Cancellations less than 3 days before check-in are non-refundable. Eligible refunds are sent manually by the hotel through GCash after payment verification.</span>
+          </div>
+          <div>
+            <b>Damage</b>
+            <span>Guests are billed for damage or loss to hotel property, furniture or fixtures.</span>
+          </div>
+          <div>
+            <b>No smoking</b>
+            <span>Smoking is not allowed in guest rooms. Violations carry a ₱2,000 fine.</span>
+          </div>
+          <div>
+            <b>Quiet hours</b>
+            <span>Please keep noise low after 10:00 PM around the accommodation areas.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section id="book">
+      <h2>Book your stay</h2>
+      <p class="lead">
+        Check dates, see your total, and reserve. Staff will confirm once your
+        downpayment is received.
+      </p>
+
+      <div id="bookingAccess" class="card booking-access">
+        <h3>Sign in to book your stay</h3>
+        <p>Sign in or create a guest account before making a reservation.</p>
+        <div class="booking-actions">
+          <a class="btn booking-next" href="login.html">Sign in</a>
+          <a class="btn alt" href="signup.html">Create account</a>
+        </div>
+        <p id="bookingAccessStatus" role="status" aria-live="polite">Checking your sign-in status...</p>
+      </div>
+
+      <form id="bk" class="card booking-flow" hidden novalidate>
+        <ol class="booking-steps" aria-label="Booking progress">
+          <li class="active" data-step-indicator="0"><span>1</span> Dates &amp; guests</li>
+          <li data-step-indicator="1"><span>2</span> Choose a room</li>
+          <li data-step-indicator="2"><span>3</span> Review &amp; confirm</li>
+        </ol>
+
+        <p class="err" id="er" role="status" aria-live="polite"></p>
+        <div class="bkgrid">
+          <div class="booking-panels">
+            <div class="booking-step" data-step="0">
+              <h3>When will you visit?</h3>
+              <div class="two">
+                <label>
+                  Check-in (2:00 PM)
+                  <input name="check_in" type="date" required>
+                </label>
+                <label>
+                  Check-out (12:00 NN)
+                  <input name="check_out" type="date" required>
+                </label>
+                <label>
+                  Guests
+                  <input name="guests" type="number" min="1" value="2" required>
+                </label>
+              </div>
+              <button class="btn booking-next" type="button" data-next="1">Continue to rooms</button>
+            </div>
+
+            <div class="booking-step" data-step="1" hidden>
+              <h3>Choose your accommodation</h3>
+              <label>
+                Room type
+                <select name="type">
+                  <option value="std">Standard Room (₱3,500)</option>
+                  <option value="fam">Family Room (₱6,000)</option>
+                  <option value="hall">Event Hall (₱15,000)</option>
+                </select>
+              </label>
+              <div class="booking-actions">
+                <button class="btn alt" type="button" data-back="0">Back</button>
+                <button class="btn booking-next" type="button" data-next="2">Continue to review</button>
+              </div>
+            </div>
+
+            <div class="booking-step" data-step="2" hidden>
+              <h3>Your contact details</h3>
+              <div class="two">
+                <label>
+                  Full name
+                  <input name="name" autocomplete="name" required>
+                </label>
+                <label>
+                  Email
+                  <input name="email" type="email" autocomplete="email" required>
+                </label>
+                <label>
+                  Phone
+                  <input name="phone" type="tel" autocomplete="tel" inputmode="tel" minlength="11" maxlength="20" placeholder="09XXXXXXXXX" required>
+                </label>
+              </div>
+              <label class="chk">
+                <input type="checkbox" name="accepted">
+                I accept the&nbsp;<a href="#" id="tcLink">terms and conditions</a>
+              </label>
+              <div class="booking-actions">
+                <button class="btn alt" type="button" data-back="1">Back</button>
+                <button class="btn reserve-btn" type="submit">Reserve now</button>
+              </div>
+            </div>
+          </div>
+
+          <aside>
+            <h3>Live price summary</h3>
+            <div class="quote" id="sum" aria-live="polite"></div>
+          </aside>
+        </div>
+      </form>
+
+      <div id="done" class="card" hidden></div>
+    </section>
+
+    <section id="myBookings" hidden>
+      <h2>Check my bookings</h2>
+      <p class="lead">Review your reservations and refresh to see the latest status.</p>
+      <div class="card">
+        <div class="booking-actions">
+          <button class="btn alt" id="refreshBookings" type="button">Refresh bookings</button>
+        </div>
+        <p id="bookingsStatus" role="status" aria-live="polite"></p>
+        <div id="bookingsList" class="tbl"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <section class="modal account-settings-modal" id="accountSettings" role="dialog" aria-modal="true" aria-labelledby="accountSettingsTitle" aria-describedby="accountSettingsDescription" aria-hidden="true">
+    <div class="account-settings-window">
+      <header class="account-settings-header">
+        <div>
+          <p class="account-settings-eyebrow">SETTINGS</p>
+          <h2 id="accountSettingsTitle">Account settings</h2>
+          <p id="accountSettingsDescription">Manage your profile and account security.</p>
+        </div>
+        <button class="account-settings-close" id="accountSettingsClose" type="button" aria-label="Close account settings">&times;</button>
+      </header>
+      <div class="account-settings-layout">
+        <aside class="account-settings-sidebar" aria-label="Account settings sections">
+          <div class="account-settings-user">
+            <span class="account-settings-avatar" id="accountSettingsAvatar" aria-hidden="true"></span>
+            <div><strong id="accountSettingsGuestName"></strong><span id="accountSettingsGuestEmail"></span></div>
+          </div>
+          <nav class="account-settings-navigation" aria-label="Account settings">
+            <button class="account-settings-nav-item" type="button" data-account-settings-tab="account">
+              <span aria-hidden="true">&#128100;</span><span>Account</span>
+            </button>
+            <button class="account-settings-nav-item" type="button" data-account-settings-tab="security" aria-current="page">
+              <span aria-hidden="true">&#128274;</span><span>Security</span>
+            </button>
+          </nav>
+        </aside>
+        <div class="account-settings-content">
+          <section data-account-settings-panel="account" aria-labelledby="accountProfileTitle" hidden>
+            <div class="account-security-heading">
+              <span class="account-security-icon" aria-hidden="true">&#128100;</span>
+              <div><h3 id="accountProfileTitle">Profile details</h3><p>Edit your username and guest account information.</p></div>
+            </div>
+            <form id="guestProfileForm" class="account-form account-settings-form">
+              <label>Username<input name="username" type="text" minlength="3" maxlength="50" pattern="(?:[A-Za-z0-9._]|-){3,50}" autocomplete="username" title="Use 3 to 50 letters, numbers, dots, underscores, or hyphens." required><small>Your username must be unique. Sign in with your email address.</small></label>
+              <div class="account-settings-name-fields">
+                <label>First name<input name="first_name" autocomplete="given-name" maxlength="60" required></label>
+                <label>Middle name <span class="optional-label">(optional)</span><input name="middle_name" autocomplete="additional-name" maxlength="60"></label>
+                <label>Last name<input name="last_name" autocomplete="family-name" maxlength="60" required></label>
+              </div>
+              <label>Email address<input name="email" type="email" autocomplete="email" maxlength="190" required><small>This is the email address you use to sign in.</small></label>
+              <label>Current password<input name="current_password" type="password" autocomplete="current-password" required><small>Confirm your identity to save profile changes.</small></label>
+              <p class="err" id="guestProfileStatus" role="status" aria-live="polite"></p>
+              <div class="account-settings-actions">
+                <button class="btn" type="submit">Save account details</button>
+              </div>
+            </form>
+          </section>
+          <section data-account-settings-panel="security" aria-labelledby="accountSecurityTitle">
+            <div class="account-security-heading">
+              <span class="account-security-icon" aria-hidden="true">&#128274;</span>
+              <div><h3 id="accountSecurityTitle">Sign-in &amp; security</h3><p>Keep your account secure by using a strong password.</p></div>
+            </div>
+            <form id="changePasswordForm" class="card account-form account-settings-form guest-password-form">
+              <label>Current password<input name="current_password" type="password" autocomplete="current-password" required></label>
+              <label>New password<input name="password" type="password" minlength="10" maxlength="72" pattern="(?=.*[a-z])(?=.*[A-Z]).{10,72}" title="Use at least one uppercase letter and one lowercase letter." autocomplete="new-password" required><small>Use 10 to 72 characters, including at least one uppercase and one lowercase letter.</small></label>
+              <label>Confirm new password<input name="confirm_password" type="password" minlength="10" maxlength="72" pattern="(?=.*[a-z])(?=.*[A-Z]).{10,72}" title="Use at least one uppercase letter and one lowercase letter." autocomplete="new-password" required></label>
+              <div class="account-settings-actions">
+                <button class="btn" type="submit">Change my password</button>
+              </div>
+              <p class="err" id="changePasswordStatus" role="status" aria-live="polite"></p>
+            </form>
+          </section>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="modal" id="tc">
+    <div>
+      <h2>Terms and conditions</h2>
+      <ol>
+        <li>A downpayment is required to confirm any reservation. The balance is paid at check-in.</li>
+        <li>Cancel at least 3 days before check-in to request a refund of the downpayment. Cancellations less than 3 days before check-in are non-refundable. Eligible refunds are sent manually by the hotel through GCash after payment verification.</li>
+        <li>Guests are billed for damage or loss to hotel property, furniture or fixtures.</li>
+        <li>No smoking in guest rooms. Violations carry a ₱2,000 fine.</li>
+        <li>Keep noise low after 10:00 PM around the accommodation areas.</li>
+      </ol>
+      <button class="btn" id="tcClose">Close</button>
+    </div>
+  </div>
+
+  <div class="modal gallery-modal" id="galleryModal" role="dialog" aria-modal="true" aria-labelledby="galleryModalCaption" aria-describedby="galleryPhotoCount" aria-hidden="true">
+    <div class="gallery-viewer">
+      <div class="gallery-viewer-head">
+        <span id="galleryPhotoCount"></span>
+        <button class="gallery-close" id="galleryClose" type="button" aria-label="Close gallery">&times;</button>
+      </div>
+      <div class="gallery-viewer-stage">
+        <button class="gallery-step" id="galleryPrevious" type="button" aria-label="Previous image">&larr;</button>
+        <figure>
+          <img id="galleryModalImage" src="" alt="">
+          <figcaption id="galleryModalCaption"></figcaption>
+        </figure>
+        <button class="gallery-step" id="galleryNext" type="button" aria-label="Next image">&rarr;</button>
+      </div>
+      <div class="gallery-thumbnails" id="galleryThumbnails" aria-label="Choose a gallery image"></div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="in">
+      <div>
+        <b>Bella Vista Hotel &amp; Events Place</b>
+        Eco-chic boutique hotel and events destination at the foothills of the mountains.
+      </div>
+      <div>
+        <b>Hours</b>
+        Open Monday to Sunday<br>
+        Check-in 2:00 PM · Check-out 12:00 NN
+      </div>
+      <div>
+        <b>Contact</b>
+        <address>
+          San Vicente, Sto. Tomas, Batangas<br>
+          <a href="tel:09774159086">09774159086</a><br>
+          <a href="mailto:BellaVista@gmail.com">BellaVista@gmail.com</a>
+        </address>
+      </div>
+    </div>
+    <small>© 2026 Bella Vista Hotel &amp; Events Place</small>
+  </footer>
+
+  <script src="js/main.js?v=24"></script>
+</body>
+</html>

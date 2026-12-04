@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create a guest account | Bella Vista</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Lato:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=14">
+</head>
+<body class="auth-page">
+  <nav class="auth-nav">
+    <a class="logo" href="index.html" aria-label="Bella Vista home">
+      <img src="LOGO.png" alt="">
+    </a>
+    <a class="cta" href="login.html">Sign in</a>
+  </nav>
+
+  <main class="auth-layout">
+    <section class="auth-welcome">
+      <p class="auth-eyebrow">YOUR BELLA VISTA ACCOUNT</p>
+      <h1>Make room for a little more rest.</h1>
+      <p>Create an account to keep your guest details ready when you book.</p>
+    </section>
+
+    <section class="card auth-card">
+      <h2>Create account</h2>
+      <p class="lead">Join us for your next getaway.</p>
+      <p class="field-note"><span class="required-marker" aria-hidden="true">*</span> Required fields. Middle name is optional.</p>
+      <form id="authForm" data-action="signup" hidden>
+        <label>Username <span class="required-marker" aria-hidden="true">*</span><input name="username" type="text" autocomplete="username" minlength="3" maxlength="50" pattern="(?:[A-Za-z0-9._]|-){3,50}" title="Use 3 to 50 letters, numbers, dots, underscores, or hyphens." required><small>Unique username; use letters, numbers, dots, underscores, or hyphens.</small></label>
+        <div class="signup-name-grid">
+          <label><span class="signup-label">First name <span class="required-marker" aria-hidden="true">*</span></span><input name="first_name" autocomplete="given-name" maxlength="60" required></label>
+          <label><span class="signup-label">Middle name <span class="optional-label">(optional)</span></span><input name="middle_name" autocomplete="additional-name" maxlength="60"></label>
+          <label><span class="signup-label">Last name <span class="required-marker" aria-hidden="true">*</span></span><input name="last_name" autocomplete="family-name" maxlength="60" required></label>
+        </div>
+        <label>Email <span class="required-marker" aria-hidden="true">*</span><input name="email" type="email" autocomplete="email" required></label>
+        <label>Password <span class="required-marker" aria-hidden="true">*</span><input name="password" type="password" autocomplete="new-password" minlength="10" maxlength="72" pattern="(?=.*[a-z])(?=.*[A-Z]).{10,72}" title="Use at least one uppercase letter and one lowercase letter." required></label>
+        <label>Confirm password <span class="required-marker" aria-hidden="true">*</span><input name="confirm_password" type="password" autocomplete="new-password" minlength="10" maxlength="72" pattern="(?=.*[a-z])(?=.*[A-Z]).{10,72}" title="Use at least one uppercase letter and one lowercase letter." required></label>
+        <label class="terms-check"><input type="checkbox" name="accepted_terms" value="1" required> I accept the <a href="terms.html" target="_blank">terms and conditions</a> <span class="required-marker" aria-hidden="true">*</span></label>
+        <small>Use 10 to 72 characters, including at least one uppercase and one lowercase letter.</small>
+        <p class="err" id="authStatus" role="status" aria-live="polite"></p>
+        <button class="btn" type="submit">Create account</button>
+      </form>
+      <p class="auth-switch">Already have an account? <a href="login.html">Sign in</a></p>
+      <a class="auth-home" href="index.html">Return to the hotel website</a>
+    </section>
+  </main>
+
+  <script src="js/auth.js?v=2"></script>
+</body>
+</html>

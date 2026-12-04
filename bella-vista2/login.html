@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guest sign in | Bella Vista</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Lato:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=14">
+</head>
+<body class="auth-page">
+  <nav class="auth-nav">
+    <a class="logo" href="index.html" aria-label="Bella Vista home">
+      <img src="LOGO.png" alt="">
+    </a>
+    <a class="cta" href="signup.html">Create account</a>
+  </nav>
+
+  <main class="auth-layout">
+    <section class="auth-welcome">
+      <p class="auth-eyebrow">WELCOME BACK</p>
+      <h1>Your next peaceful escape starts here.</h1>
+      <p>Sign in to save your guest details and make booking your stay easier.</p>
+    </section>
+
+    <section class="card auth-card">
+      <h2>Sign in</h2>
+      <p class="lead">Welcome back to Bella Vista.</p>
+      <form id="authForm" data-action="login" hidden>
+        <label>Email<input name="email" type="email" autocomplete="email" required></label>
+        <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+        <p class="err" id="authStatus" role="status" aria-live="polite"></p>
+        <button class="btn" type="submit">Sign in</button>
+      </form>
+      <p class="auth-switch">New to Bella Vista? <a href="signup.html">Create an account</a></p>
+      <a class="auth-home" href="index.html">Return to the hotel website</a>
+    </section>
+  </main>
+
+  <script src="js/auth.js?v=2"></script>
+</body>
+</html>
